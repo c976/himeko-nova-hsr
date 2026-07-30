@@ -99,9 +99,9 @@ fn makeTextChat(
 
     return .{
         .message_datas = datas,
-        .CKHPFFENOBE = .{
+        .AHFMNFDLOPM = .{
             .role_id = uid,
-            .KPOBMNLKLOK = .HCMEILLLKBD_JDOAIPKBIPE,
+            .BENHLEOFBOP = .HCMEILLLKBD_JDOAIPKBIPE,
         },
     };
 }
@@ -114,8 +114,8 @@ pub fn onSendMsg(session: *Session, packet: *const Packet, allocator: Allocator)
     std.debug.print("Decoded request: {any}\n", .{req});
     std.debug.print("Raw packet body: {any}\n", .{packet.body});
     var msg_text: []const u8 = "";
-    if (packet.body.len > 9 and packet.body[15] == 47) {
-        msg_text = packet.body[15..packet.body.len];
+    if (packet.body.len > 9 and packet.body[11] == 47) {
+        msg_text = packet.body[11 .. packet.body.len - 4];
     }
     std.debug.print("Manually extracted message text: '{s}'\n", .{msg_text});
 
@@ -140,7 +140,7 @@ pub fn onTriggerAiPamSpeak(session: *Session, packet: *const Packet, allocator: 
     const req = try packet.getProto(protocol.TriggerAiPamSpeakCsReq, allocator);
     defer req.deinit();
     try session.send(CmdID.CmdTriggerAiPamSpeakScRsp, protocol.TriggerAiPamSpeakScRsp{
-        .JMPPMNAONHM = req.JMPPMNAONHM,
+        .JIMIHJLDNHA = req.JIMIHJLDNHA,
         .retcode = 0,
     });
 }

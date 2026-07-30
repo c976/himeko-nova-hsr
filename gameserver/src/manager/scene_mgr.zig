@@ -161,7 +161,7 @@ pub const SceneManager = struct {
             const g = entry.value_ptr.*;
             try scene_info.entity_group_list.append(g);
             try scene_info.entity_list.appendSlice(g.entity_list.items);
-            try scene_info.opened_chests_list.append(g.group_id);
+            try scene_info.finished_chest_monster_id_list.append(g.group_id);
             try scene_info.custom_data_list.append(.{ .group_id = g.group_id });
         }
         const ranges = [_][2]usize{ .{ 0, 101 }, .{ 10000, 10051 }, .{ 20000, 20001 }, .{ 30000, 30020 } };

@@ -54,7 +54,7 @@ pub fn onQuickStartFarmElement(session: *Session, packet: *const Packet, allocat
     try session.send(CmdID.CmdQuickStartFarmElementScRsp, protocol.QuickStartFarmElementScRsp{
         .retcode = 0,
         .world_level = req.world_level,
-        .PAOFHFLFFHD = req.PAOFHFLFFHD,
+        .CLHJJFPJKJN = req.CLHJJFPJKJN,
         .battle_info = battle,
     });
 }

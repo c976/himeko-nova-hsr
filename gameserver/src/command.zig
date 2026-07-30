@@ -69,9 +69,9 @@ pub fn sendMessage(session: *Session, msg: []const u8, allocator: Allocator) !vo
     });
     chat.recv_message_data = .{
         .message_datas = message_datas,
-        .CKHPFFENOBE = .{
+        .AHFMNFDLOPM = .{
             .role_id = 2000,
-            .KPOBMNLKLOK = .HCMEILLLKBD_JDOAIPKBIPE,
+            .BENHLEOFBOP = .HCMEILLLKBD_JDOAIPKBIPE,
         },
     };
     try session.send(CmdID.CmdRevcMsgScNotify, chat);

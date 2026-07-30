@@ -175,18 +175,18 @@ pub fn onStartChallenge(session: *Session, packet: *const Packet, allocator: All
             }
             try Logic.Challenge().AddAvatar(first_lineup.items);
             if (Logic.Challenge().GameModePF())
-                Logic.Challenge().SetChallengeBuffID(req.stage_info.?.KKNBOACNCON.?.story_info.buff_one);
+                Logic.Challenge().SetChallengeBuffID(req.stage_info.?.JEFEMOPFJOP.?.story_info.buff_one);
             if (Logic.Challenge().GameModeAS())
-                Logic.Challenge().SetChallengeBuffID(req.stage_info.?.KKNBOACNCON.?.boss_info.buff_one);
+                Logic.Challenge().SetChallengeBuffID(req.stage_info.?.JEFEMOPFJOP.?.boss_info.buff_one);
         } else {
             for (req.avatar_lineup_second.items) |second| {
                 try second_lineup.append(second.id);
             }
             try Logic.Challenge().AddAvatar(second_lineup.items);
             if (Logic.Challenge().GameModePF())
-                Logic.Challenge().SetChallengeBuffID(req.stage_info.?.KKNBOACNCON.?.story_info.buff_two);
+                Logic.Challenge().SetChallengeBuffID(req.stage_info.?.JEFEMOPFJOP.?.story_info.buff_two);
             if (Logic.Challenge().GameModeAS())
-                Logic.Challenge().SetChallengeBuffID(req.stage_info.?.KKNBOACNCON.?.boss_info.buff_two);
+                Logic.Challenge().SetChallengeBuffID(req.stage_info.?.JEFEMOPFJOP.?.boss_info.buff_two);
         }
     }
     var lineup_manager = LineupManager.ChallengeLineupManager.init(allocator);
@@ -294,8 +294,8 @@ pub fn onGetChallengePeakData(session: *Session, _: *const Packet, allocator: Al
                     .best_cycle_count = 0,
                     .buff_id = boss.buff_list.items[0],
                     .peak_avatar_id_list = ava,
-                    .LAMPCACOCHP = ava,
-                    .EBNNJAEPBGD = unk,
+                    .KJBHFJONGDO = ava,
+                    .BNDBJJDPDCC = unk,
                 },
             };
             try rsp.challenge_peak_groups.append(data);
@@ -461,15 +461,15 @@ pub fn onGetFriendBattleRecordDetail(session: *Session, packet: *const Packet, a
         if (boss_map.get(group.boss_level_id)) |boss| {
             var peak_record = protocol.DBFHOCOBPMK.init(allocator);
             peak_record.group_id = group.id;
-            peak_record.CDFFIGJLGMM = .{
+            peak_record.MOOPIPEJPOO = .{
                 .buff_id = boss.buff_list.items[0],
                 .peak_id = group.boss_level_id,
-                .HAMDKIHGKGO = true,
-                .CFLDOMPACKI = true,
-                .MCJNLLBBDHN = std.ArrayList(u32).init(allocator),
+                .AEEMDCGFPKB = true,
+                .COAAJCJJFKB = true,
+                .BBJDNPLDEPH = std.ArrayList(u32).init(allocator),
                 .lineup = .{ .avatar_list = record_list },
             };
-            try rsp.LGIBJLFBFCG.append(peak_record);
+            try rsp.GFAMJEADGJG.append(peak_record);
         }
     }
     try session.send(CmdID.CmdGetFriendBattleRecordDetailScRsp, rsp);

@@ -6,10 +6,9 @@ const Packet = @import("../Packet.zig");
 const Allocator = std.mem.Allocator;
 const CmdID = protocol.CmdID;
 
-
 //Custom UID Text
 //const script = blk: {
-//    const encoded = "bG9jYWwgZnVuY3Rpb24gc2V0VGV4dENvbXBvbmVudChwYXRoLCBuZXdUZXh0KQogICAgbG9jYWwgb2JqID0gQ1MuVW5pdHlFbmdpbmUuR2FtZU9iamVjdC5GaW5kKHBhdGgpCiAgICBpZiBvYmogdGhlbgogICAgICAgIGxvY2FsIHRleHRDb21wb25lbnQgPSBvYmo6R2V0Q29tcG9uZW50SW5DaGlsZHJlbih0eXBlb2YoQ1MuUlBHLkNsaWVudC5Mb2NhbGl6ZWRUZXh0KSkKICAgICAgICBpZiB0ZXh0Q29tcG9uZW50IHRoZW4KICAgICAgICAgICAgdGV4dENvbXBvbmVudC50ZXh0ID0gbmV3VGV4dAogICAgICAgIGVuZAogICAgZW5kCmVuZAoKc2V0VGV4dENvbXBvbmVudCgiVUlSb290L0Fib3ZlRGlhbG9nL0JldGFIaW50RGlhbG9nKENsb25lKSIsICI8Y29sb3I9I0ZGRkZGRj5UZXN0IFNlcnZlcjwvY29sb3I+IikKc2V0VGV4dENvbXBvbmVudCgiVmVyc2lvblRleHQiLCAiQ05CRVRBIDQuNC41MiIp";
+//    const encoded = "bG9jYWwgZnVuY3Rpb24gc2V0VGV4dENvbXBvbmVudChwYXRoLCBuZXdUZXh0KQogICAgbG9jYWwgb2JqID0gQ1MuVW5pdHlFbmdpbmUuR2FtZU9iamVjdC5GaW5kKHBhdGgpCiAgICBpZiBvYmogdGhlbgogICAgICAgIGxvY2FsIHRleHRDb21wb25lbnQgPSBvYmo6R2V0Q29tcG9uZW50SW5DaGlsZHJlbih0eXBlb2YoQ1MuUlBHLkNsaWVudC5Mb2NhbGl6ZWRUZXh0KSkKICAgICAgICBpZiB0ZXh0Q29tcG9uZW50IHRoZW4KICAgICAgICAgICAgdGV4dENvbXBvbmVudC50ZXh0ID0gbmV3VGV4dAogICAgICAgIGVuZAogICAgZW5kCmVuZAoKc2V0VGV4dENvbXBvbmVudCgiVUlSb290L0Fib3ZlRGlhbG9nL0JldGFIaW50RGlhbG9nKENsb25lKSIsICI8Y29sb3I9I0ZGRkZGRj5UZXN0IFNlcnZlcjwvY29sb3I+IikKc2V0VGV4dENvbXBvbmVudCgiVmVyc2lvblRleHQiLCAiQ05CRVRBIDQuNC41MyIp";
 //    const decoded_len = std.base64.standard.Decoder.calcSizeForSlice(encoded) catch unreachable;
 //    var decoded: [1024]u8 = undefined;
 //    _ = std.base64.standard.Decoder.decode(decoded[0..decoded_len], encoded) catch unreachable;
@@ -25,10 +24,11 @@ const script = blk: {
     break :blk decoded[0..decoded_len].*;
 };
 
+
 pub fn onPlayerHeartBeat(session: *Session, packet: *const Packet, allocator: Allocator) !void {
     const req = try packet.getProto(protocol.PlayerHeartBeatCsReq, allocator);
     defer req.deinit();
-	//Custom UID Text Sender
+    //Custom UID Text Sender
     const dest_buf = try allocator.dupe(u8, &script);
     const managed_str = protocol.ManagedString.move(dest_buf, allocator);
 

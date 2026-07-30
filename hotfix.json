@@ -14,5 +14,13 @@
         "ifix_version": "0",
         "lua_url": "https://autopatchcn.bhsr.com/lua/BetaLive/output_15791202_1a65af984218_29844dd244a88d",
         "lua_version": ""
+    },
+    "CNBETAWin4.4.53": {
+        "asset_bundle_url": "https://autopatchcn.bhsr.com/asb/BetaLive/output_15866095_9009036d3e25_973d3ce6b65433",
+        "ex_resource_url": "https://autopatchcn.bhsr.com/design_data/BetaLive/output_15893225_b00916ba24c8_5e4d5e47be50ca",
+        "ifix_url": "https://autopatchcn.bhsr.com/ifix/BetaLive/output_15893225_dd4a15a115ff_7849b83bdd1350",
+        "ifix_version": "0",
+        "lua_url": "https://autopatchcn.bhsr.com/lua/BetaLive/output_15866255_5a7f51a53ac5_64e185fea5e17f",
+        "lua_version": ""
     }
 }

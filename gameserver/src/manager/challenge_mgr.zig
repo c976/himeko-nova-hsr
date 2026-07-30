@@ -49,7 +49,7 @@ pub const ChallengeManager = struct {
                                         try story_buff.buff_list.append(challengeConf.maze_buff_id);
                                         try Logic.Challenge().AddBlessing(story_buff.buff_list.items);
                                         cur_challenge_info.stage_info = .{
-                                            .KKNBOACNCON = .{
+                                            .JEFEMOPFJOP = .{
                                                 .cur_story_buffs = story_buff,
                                             },
                                         };
@@ -63,7 +63,7 @@ pub const ChallengeManager = struct {
                                         try boss_buff.buff_list.append(challengeConf.maze_buff_id);
                                         try Logic.Challenge().AddBlessing(boss_buff.buff_list.items);
                                         cur_challenge_info.stage_info = .{
-                                            .KKNBOACNCON = .{
+                                            .JEFEMOPFJOP = .{
                                                 .cur_boss_buffs = boss_buff,
                                             },
                                         };
@@ -102,7 +102,7 @@ pub const ChallengeManager = struct {
                                             try story_buff.buff_list.append(buff_id);
                                             try Logic.Challenge().AddBlessing(story_buff.buff_list.items);
                                             cur_challenge_info.stage_info = .{
-                                                .KKNBOACNCON = .{
+                                                .JEFEMOPFJOP = .{
                                                     .cur_story_buffs = story_buff,
                                                 },
                                             };
@@ -116,7 +116,7 @@ pub const ChallengeManager = struct {
                                             try boss_buff.buff_list.append(buff_id);
                                             try Logic.Challenge().AddBlessing(boss_buff.buff_list.items);
                                             cur_challenge_info.stage_info = .{
-                                                .KKNBOACNCON = .{
+                                                .JEFEMOPFJOP = .{
                                                     .cur_boss_buffs = boss_buff,
                                                 },
                                             };
@@ -263,7 +263,7 @@ pub const ChallengeManager = struct {
 
 pub fn deinitCurChallenge(challenge: *protocol.CurChallenge) void {
     if (challenge.stage_info) |*stage_info| {
-        if (stage_info.KKNBOACNCON) |*union_val| {
+        if (stage_info.JEFEMOPFJOP) |*union_val| {
             switch (union_val.*) {
                 .cur_story_buffs => |*story_buffs| {
                     story_buffs.buff_list.deinit();

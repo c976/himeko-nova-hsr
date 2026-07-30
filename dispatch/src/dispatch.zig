@@ -44,7 +44,7 @@ pub fn onQueryDispatch(_: *httpz.Request, res: *httpz.Response) !void {
 pub fn onQueryGateway(req: *httpz.Request, res: *httpz.Response) !void {
     var proto = protocol.GateServer.init(res.arena);
     proto.port = 23301;
-    proto.retcode = 0;
+    //proto.retcode = 0;
     proto.ip = .{ .Const = "127.0.0.1" };
 
     const query = try req.query();
@@ -103,7 +103,7 @@ pub fn onQueryGateway(req: *httpz.Request, res: *httpz.Response) !void {
 
     // Step 3: If still no URLs, show error message
     if (asset_bundle_url.len == 0) {
-        std.log.err("No suitable hotfix found for version: {s}. Please check your client version", .{version});
+        std.log.err("No suitable hotfix found for version: {s}. Please check your client version or contact https://discord.gg/reversedrooms", .{version});
         // Use placeholder URLs to avoid crashes
         asset_bundle_url = "UNSUPPORTED_VERSION";
         ex_resource_url = "UNSUPPORTED_VERSION";
@@ -120,22 +120,22 @@ pub fn onQueryGateway(req: *httpz.Request, res: *httpz.Response) !void {
     proto.ex_resource_url = .{ .Const = ex_resource_url };
     proto.lua_url = .{ .Const = lua_url };
 
-    proto.unk1 = true;
-    proto.unk2 = true;
-    proto.unk3 = true;
-    proto.unk4 = true;
-    proto.unk5 = true;
-    proto.unk6 = true;
-    proto.unk7 = true;
-    proto.unk8 = true;
-    proto.unk9 = true;
-    proto.unk10 = true;
-    proto.unk11 = true;
-    proto.unk12 = true;
-    proto.unk13 = true;
-    proto.unk14 = true;
-    proto.unk15 = true;
-    proto.unk16 = true;
+    proto.enable_save_replay_file = true;
+    proto.network_diagnostic = true;
+    proto.enable_asset_bundle_version_update = true;
+    proto.forbid_recharge = true;
+    proto.NNFLHCGDGJM = true;
+    proto.use_tcp = true;
+    proto.event_tracking_open = true;
+    proto.ftc_switch = true;
+    proto.enable_upload_battle_log = true;
+    proto.mtp_switch = true;
+    proto.close_redeem_code = true;
+    proto.gate_server_ipv6_enable = true;
+    proto.ios_exam = true;
+    proto.watermark_enable = true;
+    proto.android_middle_package_enable = true;
+    proto.enable_design_data_bundle_version_update = true;
 
     const data = try proto.encode(res.arena);
     const size = Base64Encoder.calcSize(data.len);

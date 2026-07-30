@@ -280,6 +280,6 @@ pub fn onSetTrainWorldId(session: *Session, packet: *const Packet, allocator: Al
 
     try session.send(CmdID.CmdSetTrainWorldIdScRsp, protocol.SetTrainWorldIdScRsp{
         .retcode = 0,
-        .CFDCEEMIOCO = req.CFDCEEMIOCO,
+        .GFCPCAFJHNB = req.GFCPCAFJHNB,
     });
 }
